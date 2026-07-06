@@ -1,0 +1,4 @@
+borough,zone,total_pickup_trips,average_tip,pickup_benchmark,tip_benchmark
+Manhattan,Central Harlem,17022,0.8260,13428.04,1.1863
+Manhattan,Alphabet City,15602,0.8442,13428.04,1.1863
+Manhattan,East Harlem North,15291,0.6789,13428.04,1.1863

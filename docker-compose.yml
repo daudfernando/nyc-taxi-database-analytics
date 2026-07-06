@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nyc_taxi_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nyc_taxi_analytics}
+      POSTGRES_USER: ${POSTGRES_USER:-taxi_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-taxi_password}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - nyc_taxi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-taxi_user} -d ${POSTGRES_DB:-nyc_taxi_analytics}
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nyc_taxi_analytics}
+      POSTGRES_USER: ${POSTGRES_USER:-taxi_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-taxi_password}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      DATA_URL: ${DATA_URL:-https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet}
+      ZONE_URL: ${ZONE_URL:-https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv}
+      TAXI_RAW_PATH: /app/data/raw/yellow_tripdata_2026-01.parquet
+      ZONE_RAW_PATH: /app/data/raw/taxi_zone_lookup.csv
+      QUERY_DIR: /app/queries
+      QUERY_RESULT_DIR: /app/query_results
+      LOG_PATH: /app/logs/pipeline.log
+      LOAD_BATCH_SIZE: ${LOAD_BATCH_SIZE:-100000}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - ./db:/app/db:ro
+      - ./queries:/app/queries:ro
+      - ./query_results:/app/query_results
+      - ./logs:/app/logs
+      - ./docs:/app/docs
+
+volumes:
+  nyc_taxi_pgdata:
+    name: nyc_taxi_pgdata

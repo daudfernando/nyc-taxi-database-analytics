@@ -1,0 +1,15 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+
+data/raw/*
+!data/raw/.gitkeep
+logs/*.log
+!logs/pipeline.log
+
+# Clean pipeline log dan hasil query nyata disimpan untuk penilaian.

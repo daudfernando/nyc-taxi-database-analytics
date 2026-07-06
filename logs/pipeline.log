@@ -1,0 +1,166 @@
+2026-07-05 23:19:19,025 - INFO - ================================================================================
+2026-07-05 23:19:19,026 - INFO - STARTING PIPELINE - NYC TAXI DATABASE ANALYTICS
+2026-07-05 23:19:19,026 - INFO - ================================================================================
+2026-07-05 23:19:19,027 - INFO - DATA_URL=https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet
+2026-07-05 23:19:19,028 - INFO - ZONE_URL=https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+2026-07-05 23:19:19,028 - INFO - TAXI_RAW_PATH=/app/data/raw/yellow_tripdata_2026-01.parquet
+2026-07-05 23:19:19,029 - INFO - ZONE_RAW_PATH=/app/data/raw/taxi_zone_lookup.csv
+2026-07-05 23:19:19,030 - INFO - QUERY_DIR=/app/queries
+2026-07-05 23:19:19,030 - INFO - QUERY_RESULT_DIR=/app/query_results
+2026-07-05 23:19:19,031 - INFO - POSTGRES_TARGET=db:5432/nyc_taxi_analytics
+2026-07-05 23:19:19,031 - INFO - LOAD_BATCH_SIZE=100,000
+2026-07-05 23:19:19,032 - INFO - --------------------------------------------------------------------------------
+2026-07-05 23:19:19,033 - INFO - STAGE 1/7 START - EXTRACT RAW DATA
+2026-07-05 23:19:19,033 - INFO - Extract source taxi: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet
+2026-07-05 23:19:19,034 - INFO - Extract source zone: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+2026-07-05 23:19:19,039 - INFO - Raw file tersedia, download dilewati: /app/data/raw/yellow_tripdata_2026-01.parquet (61.19 MB)
+2026-07-05 23:19:19,043 - INFO - Raw file tersedia, download dilewati: /app/data/raw/taxi_zone_lookup.csv (0.01 MB)
+2026-07-05 23:19:19,045 - INFO - Extract output taxi: /app/data/raw/yellow_tripdata_2026-01.parquet | size=61.19 MB
+2026-07-05 23:19:19,047 - INFO - Extract output zone: /app/data/raw/taxi_zone_lookup.csv | size=0.0118 MB
+2026-07-05 23:19:19,048 - INFO - Extract completed in 0.015 seconds
+2026-07-05 23:19:19,049 - INFO - STAGE 1/7 COMPLETED - EXTRACT RAW DATA
+2026-07-05 23:19:19,049 - INFO - --------------------------------------------------------------------------------
+2026-07-05 23:19:19,050 - INFO - STAGE 2/7 START - DATABASE BOOTSTRAP
+2026-07-05 23:19:19,064 - INFO - PostgreSQL siap pada percobaan 1
+2026-07-05 23:19:19,071 - INFO - SQL START | file=/app/db/init/01_schema.sql | bytes=1,444
+2026-07-05 23:19:19,086 - INFO - SQL COMPLETED | file=/app/db/init/01_schema.sql | duration=0.016 seconds
+2026-07-05 23:19:19,090 - INFO - SQL START | file=/app/db/init/02_bronze_tables.sql | bytes=1,475
+2026-07-05 23:19:19,100 - INFO - SQL COMPLETED | file=/app/db/init/02_bronze_tables.sql | duration=0.010 seconds
+2026-07-05 23:19:19,104 - INFO - SQL START | file=/app/db/init/03_silver_transform.sql | bytes=2,832
+2026-07-05 23:19:19,118 - INFO - SQL COMPLETED | file=/app/db/init/03_silver_transform.sql | duration=0.014 seconds
+2026-07-05 23:19:19,121 - INFO - SQL START | file=/app/db/init/04_data_quality.sql | bytes=907
+2026-07-05 23:19:19,135 - INFO - SQL COMPLETED | file=/app/db/init/04_data_quality.sql | duration=0.014 seconds
+2026-07-05 23:19:19,139 - INFO - SQL START | file=/app/db/init/05_gold_marts.sql | bytes=2,075
+2026-07-05 23:19:19,152 - INFO - SQL COMPLETED | file=/app/db/init/05_gold_marts.sql | duration=0.013 seconds
+2026-07-05 23:19:19,158 - INFO - SQL START | file=/app/db/init/06_views.sql | bytes=1,388
+2026-07-05 23:19:19,185 - INFO - SQL COMPLETED | file=/app/db/init/06_views.sql | duration=0.028 seconds
+2026-07-05 23:19:19,192 - INFO - SQL START | file=/app/db/init/07_functions_procedures.sql | bytes=13,453
+2026-07-05 23:19:19,211 - INFO - SQL COMPLETED | file=/app/db/init/07_functions_procedures.sql | duration=0.018 seconds
+2026-07-05 23:19:19,211 - INFO - Database bootstrap completed | files=7 | duration=0.147 seconds
+2026-07-05 23:19:19,212 - INFO - STAGE 2/7 COMPLETED - DATABASE BOOTSTRAP
+2026-07-05 23:19:19,226 - INFO - Pipeline run ID: 4
+2026-07-05 23:19:19,227 - INFO - --------------------------------------------------------------------------------
+2026-07-05 23:19:19,227 - INFO - STAGE 3/7 START - LOAD BRONZE
+2026-07-05 23:19:19,240 - INFO - Bronze zone load started | source=/app/data/raw/taxi_zone_lookup.csv
+2026-07-05 23:19:19,249 - INFO - Bronze zone source profile | rows=265 | columns=4
+2026-07-05 23:19:19,287 - INFO - Bronze zone load completed | rows=265 | duration=0.047 seconds
+2026-07-05 23:19:19,296 - INFO - Bronze trip load started | source=/app/data/raw/yellow_tripdata_2026-01.parquet | rows=3,724,889 | columns=20 | row_groups=4 | batch_size=100,000
+2026-07-05 23:19:19,577 - INFO - Bronze trip idempotent skip | existing=3,724,889 | expected=3,724,889 | duration=0.289 seconds
+2026-07-05 23:19:19,581 - INFO - Bronze stage completed | zones=265 | trips=3,724,889 | duration=0.341 seconds
+2026-07-05 23:19:19,582 - INFO - STAGE 3/7 COMPLETED - LOAD BRONZE
+2026-07-05 23:19:19,583 - INFO - --------------------------------------------------------------------------------
+2026-07-05 23:19:19,583 - INFO - STAGE 4/7 START - SILVER AND DATA QUALITY
+2026-07-05 23:19:19,596 - INFO - Refresh Silver dan data quality dimulai
+2026-07-05 23:25:14,250 - INFO - Silver summary | zones=265 | cleaned_trips=3,518,147 | quality_issues=1,354,640
+2026-07-05 23:25:14,251 - INFO - DQ DETAIL | severity=warning | error_type=passenger_count_missing | rows=1,088,058
+2026-07-05 23:25:14,252 - INFO - DQ DETAIL | severity=error | error_type=distance_invalid | rows=125,738
+2026-07-05 23:25:14,253 - INFO - DQ DETAIL | severity=error | error_type=duration_invalid | rows=45,070
+2026-07-05 23:25:14,253 - INFO - DQ DETAIL | severity=error | error_type=total_amount_invalid | rows=39,984
+2026-07-05 23:25:14,254 - INFO - DQ DETAIL | severity=error | error_type=fare_invalid | rows=39,463
+2026-07-05 23:25:14,254 - INFO - DQ DETAIL | severity=warning | error_type=passenger_count_zero | rows=14,787
+2026-07-05 23:25:14,254 - INFO - DQ DETAIL | severity=warning | error_type=duration_outlier | rows=1,309
+2026-07-05 23:25:14,255 - INFO - DQ DETAIL | severity=warning | error_type=distance_outlier | rows=162
+2026-07-05 23:25:14,255 - INFO - DQ DETAIL | severity=warning | error_type=fare_outlier | rows=59
+2026-07-05 23:25:14,256 - INFO - DQ DETAIL | severity=error | error_type=pickup_outside_january_2026 | rows=7
+2026-07-05 23:25:14,257 - INFO - DQ DETAIL | severity=warning | error_type=total_amount_outlier | rows=2
+2026-07-05 23:25:14,257 - INFO - DQ DETAIL | severity=warning | error_type=passenger_count_outlier | rows=1
+2026-07-05 23:25:14,258 - INFO - Refresh Silver selesai dalam 354.827 detik
+2026-07-05 23:25:14,258 - INFO - STAGE 4/7 COMPLETED - SILVER AND DATA QUALITY
+2026-07-05 23:25:14,259 - INFO - --------------------------------------------------------------------------------
+2026-07-05 23:25:14,259 - INFO - STAGE 5/7 START - BUILD GOLD MARTS
+2026-07-05 23:25:14,277 - INFO - Refresh Gold mart dimulai
+2026-07-05 23:25:24,466 - INFO - GOLD DETAIL | mart=daily_trip_summary | rows=31
+2026-07-05 23:25:24,467 - INFO - GOLD DETAIL | mart=payment_behavior_summary | rows=5
+2026-07-05 23:25:24,467 - INFO - GOLD DETAIL | mart=route_performance_summary | rows=40,021
+2026-07-05 23:25:24,468 - INFO - GOLD DETAIL | mart=zone_performance_summary | rows=265
+2026-07-05 23:25:24,468 - INFO - Refresh Gold mart selesai dalam 10.192 detik
+2026-07-05 23:25:24,469 - INFO - STAGE 5/7 COMPLETED - BUILD GOLD MARTS
+2026-07-05 23:25:24,469 - INFO - --------------------------------------------------------------------------------
+2026-07-05 23:25:24,470 - INFO - STAGE 6/7 START - EXECUTE 23 BUSINESS QUERIES
+2026-07-05 23:25:24,491 - INFO - QUERY START | id=Q01 | file=q01_total_valid_trips.sql | question=Berapa jumlah total trip valid pada Januari 2026?
+2026-07-05 23:25:24,807 - INFO - QUERY COMPLETED | id=Q01 | rows=1 | duration=0.318 seconds | csv=/app/query_results/csv/q01_total_valid_trips.csv | markdown=/app/query_results/markdown/q01_total_valid_trips.md
+2026-07-05 23:25:24,808 - INFO - QUERY RESULT | id=Q01 | Query menghasilkan 1 baris. Baris teratas berdasarkan urutan SQL menunjukkan total_valid_trips=3518147.
+2026-07-05 23:25:24,811 - INFO - QUERY START | id=Q02 | file=q02_revenue_summary.sql | question=Berapa total revenue, average revenue, average fare, dan average tip?
+2026-07-05 23:25:25,247 - INFO - QUERY COMPLETED | id=Q02 | rows=1 | duration=0.438 seconds | csv=/app/query_results/csv/q02_revenue_summary.csv | markdown=/app/query_results/markdown/q02_revenue_summary.md
+2026-07-05 23:25:25,247 - INFO - QUERY RESULT | id=Q02 | Query menghasilkan 1 baris. Baris teratas berdasarkan urutan SQL menunjukkan total_revenue=104393973.66, average_revenue=29.6730, average_fare=21.0834, average_tip=2.6707.
+2026-07-05 23:25:25,250 - INFO - QUERY START | id=Q03 | file=q03_peak_date_and_hour.sql | question=Tanggal atau jam apa yang memiliki jumlah trip tertinggi?
+2026-07-05 23:25:26,043 - INFO - QUERY COMPLETED | id=Q03 | rows=2 | duration=0.795 seconds | csv=/app/query_results/csv/q03_peak_date_and_hour.csv | markdown=/app/query_results/markdown/q03_peak_date_and_hour.md
+2026-07-05 23:25:26,044 - INFO - QUERY RESULT | id=Q03 | Query menghasilkan 2 baris. Baris teratas berdasarkan urutan SQL menunjukkan period_type=hour, period_value=18, trip_count=229679.
+2026-07-05 23:25:26,048 - INFO - QUERY START | id=Q04 | file=q04_weekday_vs_weekend.sql | question=Bagaimana perbandingan jumlah trip weekday dan weekend?
+2026-07-05 23:25:26,468 - INFO - QUERY COMPLETED | id=Q04 | rows=2 | duration=0.424 seconds | csv=/app/query_results/csv/q04_weekday_vs_weekend.csv | markdown=/app/query_results/markdown/q04_weekday_vs_weekend.md
+2026-07-05 23:25:26,469 - INFO - QUERY RESULT | id=Q04 | Query menghasilkan 2 baris. Baris teratas berdasarkan urutan SQL menunjukkan day_type=Weekday, total_trips=2506874, trip_percentage=71.26.
+2026-07-05 23:25:26,471 - INFO - QUERY START | id=Q05 | file=q05_payment_type_usage.sql | question=Payment type apa yang paling sering digunakan?
+2026-07-05 23:25:26,488 - INFO - QUERY COMPLETED | id=Q05 | rows=5 | duration=0.018 seconds | csv=/app/query_results/csv/q05_payment_type_usage.csv | markdown=/app/query_results/markdown/q05_payment_type_usage.md
+2026-07-05 23:25:26,488 - INFO - QUERY RESULT | id=Q05 | Query menghasilkan 5 baris. Baris teratas berdasarkan urutan SQL menunjukkan payment_type_label=Credit Card, total_trips=2193005, total_revenue=64608900.48, average_fare=19.4185.
+2026-07-05 23:25:26,491 - INFO - QUERY START | id=Q06 | file=q06_top_pickup_area.sql | question=Borough atau zone pickup mana yang memiliki jumlah trip tertinggi?
+2026-07-05 23:25:26,508 - INFO - QUERY COMPLETED | id=Q06 | rows=20 | duration=0.019 seconds | csv=/app/query_results/csv/q06_top_pickup_area.csv | markdown=/app/query_results/markdown/q06_top_pickup_area.md
+2026-07-05 23:25:26,509 - INFO - QUERY RESULT | id=Q06 | Query menghasilkan 20 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_borough=Manhattan, pickup_zone=Upper East Side South, total_pickup_trips=152538.
+2026-07-05 23:25:26,512 - INFO - QUERY START | id=Q07 | file=q07_top_pickup_zone_revenue.sql | question=Zone pickup mana yang menghasilkan total revenue tertinggi?
+2026-07-05 23:25:26,528 - INFO - QUERY COMPLETED | id=Q07 | rows=20 | duration=0.019 seconds | csv=/app/query_results/csv/q07_top_pickup_zone_revenue.csv | markdown=/app/query_results/markdown/q07_top_pickup_zone_revenue.md
+2026-07-05 23:25:26,529 - INFO - QUERY RESULT | id=Q07 | Query menghasilkan 20 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_borough=Queens, pickup_zone=JFK Airport, total_pickup_trips=141616, total_revenue=11225004.77.
+2026-07-05 23:25:26,531 - INFO - QUERY START | id=Q08 | file=q08_top_routes.sql | question=Rute pickup zone ke dropoff zone mana yang paling sering terjadi?
+2026-07-05 23:25:26,548 - INFO - QUERY COMPLETED | id=Q08 | rows=20 | duration=0.019 seconds | csv=/app/query_results/csv/q08_top_routes.csv | markdown=/app/query_results/markdown/q08_top_routes.md
+2026-07-05 23:25:26,549 - INFO - QUERY RESULT | id=Q08 | Query menghasilkan 20 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_borough=Manhattan, pickup_zone=Upper East Side South, dropoff_borough=Manhattan, dropoff_zone=Upper East Side North.
+2026-07-05 23:25:26,551 - INFO - QUERY START | id=Q09 | file=q09_time_period_performance.sql | question=Berapa jumlah trip, revenue, dan average duration untuk setiap time period?
+2026-07-05 23:25:27,048 - INFO - QUERY COMPLETED | id=Q09 | rows=5 | duration=0.499 seconds | csv=/app/query_results/csv/q09_time_period_performance.csv | markdown=/app/query_results/markdown/q09_time_period_performance.md
+2026-07-05 23:25:27,049 - INFO - QUERY RESULT | id=Q09 | Query menghasilkan 5 baris. Baris teratas berdasarkan urutan SQL menunjukkan time_period=Afternoon, total_trips=948953, total_revenue=27410128.75, average_duration_minutes=18.5919.
+2026-07-05 23:25:27,051 - INFO - QUERY START | id=Q10 | file=q10_data_quality_issues.sql | question=Data quality issue apa yang paling banyak berdasarkan error_type?
+2026-07-05 23:25:27,314 - INFO - QUERY COMPLETED | id=Q10 | rows=12 | duration=0.264 seconds | csv=/app/query_results/csv/q10_data_quality_issues.csv | markdown=/app/query_results/markdown/q10_data_quality_issues.md
+2026-07-05 23:25:27,314 - INFO - QUERY RESULT | id=Q10 | Query menghasilkan 12 baris. Baris teratas berdasarkan urutan SQL menunjukkan severity=warning, error_type=passenger_count_missing, issue_count=1088058, issue_percentage=80.3208.
+2026-07-05 23:25:27,317 - INFO - QUERY START | id=Q11 | file=q11_unusual_date_or_hour.sql | question=Tanggal mana yang memiliki pola trip tidak wajar dibanding rata-rata?
+2026-07-05 23:25:27,338 - INFO - QUERY COMPLETED | id=Q11 | rows=31 | duration=0.023 seconds | csv=/app/query_results/csv/q11_unusual_date_or_hour.csv | markdown=/app/query_results/markdown/q11_unusual_date_or_hour.md
+2026-07-05 23:25:27,339 - INFO - QUERY RESULT | id=Q11 | Query menghasilkan 31 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_date=2026-01-25, total_trips=43558, average_daily_trips=113488.61, z_score=-3.1672.
+2026-07-05 23:25:27,341 - INFO - QUERY START | id=Q12 | file=q12_cte_subquery_advanced_join.sql | question=Zone mana yang mempunyai demand dan revenue di atas rata-rata serta jangkauan destination terbesar?
+2026-07-05 23:25:27,378 - INFO - QUERY COMPLETED | id=Q12 | rows=20 | duration=0.038 seconds | csv=/app/query_results/csv/q12_cte_subquery_advanced_join.csv | markdown=/app/query_results/markdown/q12_cte_subquery_advanced_join.md
+2026-07-05 23:25:27,378 - INFO - QUERY RESULT | id=Q12 | Query menghasilkan 20 baris. Baris teratas berdasarkan urutan SQL menunjukkan borough=Queens, zone=JFK Airport, total_pickup_trips=141616, total_revenue=11225004.77.
+2026-07-05 23:25:27,381 - INFO - QUERY START | id=Q13 | file=q13_top_10_pickup_zone_revenue.sql | question=Apa top 10 pickup zone berdasarkan revenue?
+2026-07-05 23:25:27,397 - INFO - QUERY COMPLETED | id=Q13 | rows=10 | duration=0.018 seconds | csv=/app/query_results/csv/q13_top_10_pickup_zone_revenue.csv | markdown=/app/query_results/markdown/q13_top_10_pickup_zone_revenue.md
+2026-07-05 23:25:27,397 - INFO - QUERY RESULT | id=Q13 | Query menghasilkan 10 baris. Baris teratas berdasarkan urutan SQL menunjukkan borough=Queens, zone=JFK Airport, total_pickup_trips=141616, total_revenue=11225004.77.
+2026-07-05 23:25:27,400 - INFO - QUERY START | id=Q14 | file=q14_high_pickup_low_tip.sql | question=Zone mana yang memiliki pickup tinggi tetapi average tip rendah?
+2026-07-05 23:25:27,419 - INFO - QUERY COMPLETED | id=Q14 | rows=3 | duration=0.021 seconds | csv=/app/query_results/csv/q14_high_pickup_low_tip.csv | markdown=/app/query_results/markdown/q14_high_pickup_low_tip.md
+2026-07-05 23:25:27,420 - INFO - QUERY RESULT | id=Q14 | Query menghasilkan 3 baris. Baris teratas berdasarkan urutan SQL menunjukkan borough=Manhattan, zone=Central Harlem, total_pickup_trips=17022, average_tip=0.8260.
+2026-07-05 23:25:27,422 - INFO - QUERY START | id=Q15 | file=q15_daily_revenue_vs_average.sql | question=Bagaimana revenue setiap hari dibanding rata-rata revenue harian?
+2026-07-05 23:25:27,440 - INFO - QUERY COMPLETED | id=Q15 | rows=31 | duration=0.019 seconds | csv=/app/query_results/csv/q15_daily_revenue_vs_average.csv | markdown=/app/query_results/markdown/q15_daily_revenue_vs_average.md
+2026-07-05 23:25:27,440 - INFO - QUERY RESULT | id=Q15 | Query menghasilkan 31 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_date=2026-01-01, total_revenue=3456522.28, average_daily_revenue=3367547.54, difference_from_average=88974.74.
+2026-07-05 23:25:27,442 - INFO - QUERY START | id=Q16 | file=q16_duration_above_zone_average.sql | question=Trip mana yang memiliki durasi di atas rata-rata durasi zone yang sama?
+2026-07-05 23:25:39,533 - INFO - QUERY COMPLETED | id=Q16 | rows=100 | duration=12.104 seconds | csv=/app/query_results/csv/q16_duration_above_zone_average.csv | markdown=/app/query_results/markdown/q16_duration_above_zone_average.md
+2026-07-05 23:25:39,533 - INFO - QUERY RESULT | id=Q16 | Query menghasilkan 100 baris. Baris teratas berdasarkan urutan SQL menunjukkan trip_id=599b8b70-78f9-2fe7-653d-9dae98d0ac93, tpep_pickup_datetime=2026-01-09 20:41:45, pickup_borough=Manhattan, pickup_zone=Upper East Side North.
+2026-07-05 23:25:39,536 - INFO - QUERY START | id=Q17 | file=q17_low_revenue_borough.sql | question=Pickup borough mana yang kontribusi revenuenya tidak signifikan dibanding borough lain?
+2026-07-05 23:25:39,556 - INFO - QUERY COMPLETED | id=Q17 | rows=8 | duration=0.022 seconds | csv=/app/query_results/csv/q17_low_revenue_borough.csv | markdown=/app/query_results/markdown/q17_low_revenue_borough.md
+2026-07-05 23:25:39,557 - INFO - QUERY RESULT | id=Q17 | Query menghasilkan 8 baris. Baris teratas berdasarkan urutan SQL menunjukkan borough=EWR, total_trips=116, total_revenue=12864.43, revenue_contribution_percentage=0.0123.
+2026-07-05 23:25:39,559 - INFO - QUERY START | id=Q18 | file=q18_zone_revenue_ranking.sql | question=Bagaimana ranking pickup zone berdasarkan total revenue?
+2026-07-05 23:25:39,577 - INFO - QUERY COMPLETED | id=Q18 | rows=262 | duration=0.020 seconds | csv=/app/query_results/csv/q18_zone_revenue_ranking.csv | markdown=/app/query_results/markdown/q18_zone_revenue_ranking.md
+2026-07-05 23:25:39,578 - INFO - QUERY RESULT | id=Q18 | Query menghasilkan 262 baris. Baris teratas berdasarkan urutan SQL menunjukkan revenue_rank=1, borough=Queens, zone=JFK Airport, total_pickup_trips=141616.
+2026-07-05 23:25:39,580 - INFO - QUERY START | id=Q19 | file=q19_zone_ranking_per_borough.sql | question=Bagaimana ranking pickup zone pada setiap borough?
+2026-07-05 23:25:39,599 - INFO - QUERY COMPLETED | id=Q19 | rows=262 | duration=0.021 seconds | csv=/app/query_results/csv/q19_zone_ranking_per_borough.csv | markdown=/app/query_results/markdown/q19_zone_ranking_per_borough.md
+2026-07-05 23:25:39,600 - INFO - QUERY RESULT | id=Q19 | Query menghasilkan 262 baris. Baris teratas berdasarkan urutan SQL menunjukkan borough=Bronx, borough_revenue_rank=1, zone=Mott Haven/Port Morris, total_pickup_trips=2607.
+2026-07-05 23:25:39,603 - INFO - QUERY START | id=Q20 | file=q20_running_total_revenue.sql | question=Berapa running total revenue per tanggal?
+2026-07-05 23:25:39,621 - INFO - QUERY COMPLETED | id=Q20 | rows=31 | duration=0.021 seconds | csv=/app/query_results/csv/q20_running_total_revenue.csv | markdown=/app/query_results/markdown/q20_running_total_revenue.md
+2026-07-05 23:25:39,622 - INFO - QUERY RESULT | id=Q20 | Query menghasilkan 31 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_date=2026-01-01, total_revenue=3456522.28, running_total_revenue=3456522.28.
+2026-07-05 23:25:39,624 - INFO - QUERY START | id=Q21 | file=q21_moving_average_7_days.sql | question=Berapa moving average trip count tujuh hari?
+2026-07-05 23:25:39,640 - INFO - QUERY COMPLETED | id=Q21 | rows=31 | duration=0.018 seconds | csv=/app/query_results/csv/q21_moving_average_7_days.csv | markdown=/app/query_results/markdown/q21_moving_average_7_days.md
+2026-07-05 23:25:39,641 - INFO - QUERY RESULT | id=Q21 | Query menghasilkan 31 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_date=2026-01-01, total_trips=107020, moving_average_7_days=107020.00.
+2026-07-05 23:25:39,643 - INFO - QUERY START | id=Q22 | file=q22_revenue_lag.sql | question=Bagaimana revenue hari ini dibanding hari sebelumnya menggunakan LAG?
+2026-07-05 23:25:39,661 - INFO - QUERY COMPLETED | id=Q22 | rows=31 | duration=0.020 seconds | csv=/app/query_results/csv/q22_revenue_lag.csv | markdown=/app/query_results/markdown/q22_revenue_lag.md
+2026-07-05 23:25:39,661 - INFO - QUERY RESULT | id=Q22 | Query menghasilkan 31 baris. Baris teratas berdasarkan urutan SQL menunjukkan pickup_date=2026-01-01, total_revenue=3456522.28, previous_day_revenue=, revenue_difference=.
+2026-07-05 23:25:39,664 - INFO - QUERY START | id=Q23 | file=q23_top_3_zone_per_borough.sql | question=Apa top tiga pickup zone untuk setiap borough?
+2026-07-05 23:25:39,681 - INFO - QUERY COMPLETED | id=Q23 | rows=18 | duration=0.019 seconds | csv=/app/query_results/csv/q23_top_3_zone_per_borough.csv | markdown=/app/query_results/markdown/q23_top_3_zone_per_borough.md
+2026-07-05 23:25:39,682 - INFO - QUERY RESULT | id=Q23 | Query menghasilkan 18 baris. Baris teratas berdasarkan urutan SQL menunjukkan borough=Bronx, borough_rank=1, zone=Mott Haven/Port Morris, total_pickup_trips=2607.
+2026-07-05 23:25:39,689 - INFO - Query manifest completed: 23/23 success
+2026-07-05 23:25:39,690 - INFO - STAGE 6/7 COMPLETED - EXECUTE 23 BUSINESS QUERIES
+2026-07-05 23:25:39,691 - INFO - --------------------------------------------------------------------------------
+2026-07-05 23:25:39,691 - INFO - STAGE 7/7 START - FINAL VALIDATION
+2026-07-05 23:25:40,452 - INFO - ROW COUNT | bronze.raw_taxi_trips                  | 3,724,889
+2026-07-05 23:25:40,453 - INFO - ROW COUNT | bronze.raw_taxi_zones                  | 265
+2026-07-05 23:25:40,454 - INFO - ROW COUNT | silver.taxi_trips_cleaned              | 3,518,147
+2026-07-05 23:25:40,454 - INFO - ROW COUNT | silver.taxi_zones                      | 265
+2026-07-05 23:25:40,455 - INFO - ROW COUNT | silver.data_quality_issues             | 1,354,640
+2026-07-05 23:25:40,455 - INFO - ROW COUNT | gold.daily_trip_summary                | 31
+2026-07-05 23:25:40,456 - INFO - ROW COUNT | gold.zone_performance_summary          | 265
+2026-07-05 23:25:40,456 - INFO - ROW COUNT | gold.payment_behavior_summary          | 5
+2026-07-05 23:25:40,457 - INFO - ROW COUNT | gold.route_performance_summary         | 40,021
+2026-07-05 23:25:40,462 - INFO - RESULT FILES | CSV=23 | MARKDOWN=23 | MANIFEST=/app/query_results/manifest.csv
+2026-07-05 23:25:40,462 - INFO - STAGE 7/7 COMPLETED - FINAL VALIDATION
+2026-07-05 23:25:40,463 - INFO - ================================================================================
+2026-07-05 23:25:40,463 - INFO - PIPELINE COMPLETED SUCCESSFULLY IN 381.61 SECONDS
+2026-07-05 23:25:40,464 - INFO - ================================================================================
